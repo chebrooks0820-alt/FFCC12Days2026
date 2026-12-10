@@ -68,6 +68,8 @@ h1 span{color:var(--gold); font-family:Georgia,serif; font-style:italic; font-we
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 
 .fineprint{text-align:center; font-size:.8rem; color:#c9d1c6; margin:18px 0 6px}
+.logo{display:block; margin:0 auto 14px; width:130px; height:auto}
+footer .btn{margin:4px 6px}
 footer{text-align:center; padding:18px 18px 50px; color:#c9d1c6; font-size:.85rem}
 
 .btn{display:inline-block; background:var(--gold); color:#2b1d00; text-decoration:none; font-weight:700; padding:12px 22px; border-radius:999px; font-size:.95rem}
@@ -153,9 +155,9 @@ dialog::backdrop{background:rgba(5,20,14,.78); backdrop-filter:blur(2px)}
   <div class="snow" aria-hidden="true"></div>
 
   <header class="hero">
-    <p class="eyebrow" id="orgLine"></p>
+    <img class="logo" src="images/ffcc-logo.png" alt="Foundation for Community Care" width="130" height="102">
     <h1>12 Days of <span>Giving</span></h1>
-    <p class="lede">A new gift opens every day at midnight Mountain Time. Unwrap each one to see what your community has made possible, then share your story and enter the raffle.</p>
+    <p class="lede">A new gift opens every day at midnight Mountain Time. Unwrap each one to see what our community has made possible, then share your story and enter the raffle.</p>
     <div class="countdown" id="countdown" role="timer" aria-live="off"></div>
   </header>
 
@@ -165,7 +167,8 @@ dialog::backdrop{background:rgba(5,20,14,.78); backdrop-filter:blur(2px)}
   </main>
 
   <footer>
-    <a class="btn btn-ghost" id="donateBtn" href="#">Give to FFCC</a>
+    <a class="btn btn-ghost" id="donateBtn" href="https://www.foundationforcommunitycare.org/Giving-Options/Funds" target="_blank" rel="noopener">Give a Gift This Season</a>
+    <a class="btn btn-ghost" id="shareBtn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fchebrooks0820-alt.github.io%2FFFCC12Days2026%2F" target="_blank" rel="noopener">Share on Facebook</a>
     <p id="footOrg"></p>
   </footer>
 
@@ -191,7 +194,7 @@ window.FFCC_CONFIG = {
   siteTitle: "12 Days of Giving",
   orgName: "Foundation for Community Care",
   orgLocation: "Sidney, Montana",
-  donateUrl: "#",               // TODO: general "Give to FFCC" link (footer button)
+  donateUrl: "https://www.foundationforcommunitycare.org/Giving-Options/Funds",
   raffleNote: "One entry per person per day. Winner announced after December 31.", // TODO: confirm rules
 
   // Background music (optional). Visitors tap a button to play it; browsers
@@ -543,7 +546,6 @@ window.FFCC_CONFIG = {
   }
 
   /* ---------- Init ---------- */
-  $("orgLine").textContent = C.orgName + " · " + C.orgLocation;
   $("footOrg").textContent = C.orgName + " · " + C.orgLocation;
   $("raffleNote").textContent = C.raffleNote || "";
   $("donateBtn").href = C.donateUrl || "#";
